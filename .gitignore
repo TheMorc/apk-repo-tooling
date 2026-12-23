@@ -4,3 +4,8 @@
 
 #certs
 *.pem
+
+#packages and infra
+armel/
+archive/armel/
+manual_packages/
