@@ -54,4 +54,4 @@ _archive_pass() {
 
 _sign #so that it updates the package lists
 _archive_pass #so it dedups
-_sign #annoying second pass, so that it removes the duplicates
+_sign >/dev/null #annoying second pass, so that it removes the duplicates
