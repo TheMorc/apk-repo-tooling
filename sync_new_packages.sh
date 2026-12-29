@@ -25,7 +25,7 @@ while IFS= read -r pkg; do
 	filename=$(basename "$pkg")
 	dest="armel/$filename"
 
-	echo "Checking $filename"
+	printf "Checking $filename"
 	#create temp package to get the hash
 	"$APK" --allow-untrusted mkndx --hash sha256 --output "$TMP/package.adb" "$pkg" >/dev/null
 	nonsigned_dump_output=$("$APK" adbdump "$TMP/package.adb" 2>/dev/null)
@@ -34,11 +34,11 @@ while IFS= read -r pkg; do
 	#echo "Hash: $hash"
 	#compare hash against existing packages
 	if [[ "$HASHES" == *"$hash"* ]]; then
-		echo "Package already exists in the repo, skipping..."
+		echo ", skipping..."
 		continue
 	fi
 
-	echo "Copying to the repo..."
+	echo ", copying to the repo..."
 	cp $pkg "$WEBSERVER_BASE/$dest"
 done
 
