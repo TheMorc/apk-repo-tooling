@@ -5,6 +5,8 @@ APK="apk.static" #binary for apk, loaded toolchain has it as apk.static
 #directory with all source packages
 NEW_PKGS="$HOME/pax-s920/homebrew/"
 
+echo "Syncing packages from $NEW_PKGS"
+
 #create a temp folder for the checked packages
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT HUP INT TERM
