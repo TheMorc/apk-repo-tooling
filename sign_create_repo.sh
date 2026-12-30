@@ -15,7 +15,7 @@ for pkg in ./*.apk; do
 	[ -f "$pkg" ] || continue
 
 	if "$APK" --keys-dir "$WEBSERVER_BASE" verify "$pkg" >/dev/null 2>&1; then
-		echo "Skipping $pkg (already verified)"
+		#echo "Skipping $pkg (already verified)"
 		continue
 	fi
 
