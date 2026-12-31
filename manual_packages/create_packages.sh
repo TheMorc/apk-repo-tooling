@@ -1,6 +1,16 @@
 . $PAXPATH/homebrew/build_helper.sh
 
-_java() {
+var_cleanup() {
+
+######################################################
+# PLEASE MAKE SURE THE UNUSED PKG VARS ARE CLEARED mannnnn
+unset "${!PKG_@}"
+######################################################
+
+}
+
+
+java() {
 
 PKG_NAME="oracle-jre8"
 PKG_DESC="Oracle Java Runtime Environment 8"
@@ -35,22 +45,16 @@ packaging
 
 package_create
 
+#debug
+find ./pkg_output
+
 mv *.apk ../armel/
 
 build_clean
 
 }
 
-_var_cleanup() {
-
-######################################################
-# PLEASE MAKE SURE THE UNUSED PKG VARS ARE CLEARED mannnnn
-unset "${!PKG_@}"
-######################################################
-
-}
-
-_paxman_roms() {
+paxman_roms() {
 
 PKG_NAME="PAXMAN-roms"
 PKG_DESC="Necessary ROMs for PAXMAN"
@@ -72,13 +76,16 @@ packaging
 
 package_create
 
+#debug
+find ./pkg_output
+
 mv *.apk ../armel/
 
 build_clean
 
 }
 
-_kexec_module() {
+kexec_module() {
 
 PKG_NAME="kexec-module"
 PKG_DESC="Required kernel counterpart for Kexec"
@@ -98,13 +105,18 @@ packaging
 
 package_create
 
+#debug
+find ./pkg_output
+
 mv *.apk ../armel/
 
 build_clean
 
 }
 
-
-_var_cleanup
-_kexec_module
+java
+var_cleanup
+paxman_roms
+var_cleanup
+kexec_module
 
