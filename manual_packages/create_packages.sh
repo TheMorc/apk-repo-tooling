@@ -89,7 +89,7 @@ kexec_module() {
 
 PKG_NAME="kexec-module"
 PKG_DESC="Required kernel counterpart for Kexec"
-PKG_VER="1.0"
+PKG_VER="1.1"
 PKG_AUTHOR="amonakov (Alexander Monakov) & Morc @ 370network"
 
 _packaging() {
@@ -114,9 +114,9 @@ build_clean
 
 }
 
-java
-var_cleanup
-paxman_roms
+#java
+#var_cleanup
+#paxman_roms
 var_cleanup
 kexec_module
 
